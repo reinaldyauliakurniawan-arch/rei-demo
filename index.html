@@ -283,6 +283,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <span>200+ Songs</span>
               <span class="material-symbols-outlined text-label-md text-light-on-surface-variant" aria-hidden="true">open_in_new</span>
             </a>
+            <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded-full bg-light-surface-container-low border border-light-outline-variant/40 font-label text-label-md text-light-on-surface">
+              <span class="material-symbols-outlined text-label-lg text-light-on-secondary-container" aria-hidden="true">headphones</span>
+              <span>Best with headphones</span>
+            </span>
           </div>
 
           <!-- Filter Tabs -->
@@ -606,7 +610,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <div id="video-player" class="w-full h-full bg-black"></div>
     </div>
 
-    <p id="video-modal-desc" class="font-body text-body-md text-light-on-surface-variant mb-gutter-lg">Performance preview.</p>
+    <p class="flex items-center gap-gutter-xs font-label text-label-md text-light-on-secondary-container mb-gutter-xs">
+        <span class="material-symbols-outlined text-label-lg" aria-hidden="true">headphones</span>
+        <span>Best heard with headphones for full detail.</span>
+      </p>
+      <p id="video-modal-desc" class="font-body text-body-md text-light-on-surface-variant mb-gutter-lg">Performance preview.</p>
 
     <footer class="flex items-center justify-end gap-gutter-sm pt-gutter-md border-t border-light-outline-variant/30">
       <span id="video-modal-duration" class="mr-auto font-mono text-mono-sm text-light-on-surface-variant tabular-nums">00:00</span>
