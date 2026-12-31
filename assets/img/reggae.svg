@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" role="img" aria-label="Reggae placeholder">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#101a12"/>
+      <stop offset="0.6" stop-color="#3a7a4a"/>
+      <stop offset="1" stop-color="#a3d9b0"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="720" fill="url(#g)"/>
+  <g fill="none" stroke="#f6e7d6" stroke-opacity="0.75" stroke-width="5">
+    <path d="M480 360 C560 280 720 280 800 360 C720 440 560 440 480 360 Z"/>
+    <circle cx="640" cy="360" r="44" fill="#f6e7d6" fill-opacity="0.8"/>
+  </g>
+  <text x="640" y="640" text-anchor="middle" font-family="Instrument Sans, Arial, sans-serif" font-size="34" font-weight="600" fill="#fdf3e7">Reggae — Placeholder</text>
+</svg>
