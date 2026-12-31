@@ -286,7 +286,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <a href="https://lirik-82z.pages.dev" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded-full bg-light-surface-container-low border border-light-outline-variant/40 font-label text-label-md text-light-on-surface hover:bg-light-surface-container transition-colors duration-state-change">
               <span class="material-symbols-outlined text-label-lg text-light-on-secondary-container" aria-hidden="true">library_music</span>
               <span>200+ Songs</span>
-              <span class="material-symbols-outlined text-label-lg text-light-on-surface-variant" aria-hidden="true">open_in_new</span>
+              <span class="material-symbols-outlined text-label-md text-light-on-surface-variant" aria-hidden="true">open_in_new</span>
             </a>
           </div>
 
@@ -502,7 +502,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               data-title="Just the Way You Are" data-modal-category="Pop → Jazz" data-duration="02:48"
               data-poster="https://drive.google.com/thumbnail?id=1L7q3K-ao3eWUfhHU87Aysdc9m4X0GHD1&sz=w640"
               data-desc="Familiar pop melodies reharmonized with walking basslines and 7th/9th jazz voicings."
-              data-drive-id="1L7q3K-ao3eWUfhHU87Aysdc9m4X0GHD1"
+              data-drive-id="184Gw7XPKYxlSa2pguYulSBekCouO0wSK"
               onclick="openVideoModal(this)"
               class="group rounded-xl bg-light-surface-container-lowest/85 backdrop-blur-xl border border-light-outline-variant/40 overflow-hidden flex flex-col cursor-pointer hover:border-light-outline transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary">
               <div class="relative aspect-video bg-light-surface-container overflow-hidden">
@@ -532,7 +532,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               data-title="Sunday Morning" data-modal-category="Pop → Bossa Nova" data-duration="02:58"
               data-poster="https://drive.google.com/thumbnail?id=1QG17kCmezZHX61IbV56QqWODCtvLUqmo&sz=w640"
               data-desc="Upbeat pop hits transformed into breezy nylon-string bossa nova grooves."
-              data-drive-id="1QG17kCmezZHX61IbV56QqWODCtvLUqmo"
+              data-drive-id="1HkoOMSaXS_AY7elssU3yI9-se5JLsMdj"
               onclick="openVideoModal(this)"
               class="group rounded-xl bg-light-surface-container-lowest/85 backdrop-blur-xl border border-light-outline-variant/40 overflow-hidden flex flex-col cursor-pointer hover:border-light-outline transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary">
               <div class="relative aspect-video bg-light-surface-container overflow-hidden">
@@ -611,7 +611,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <div id="video-player" class="w-full h-full bg-black"></div>
     </div>
 
-
     <p id="video-modal-desc" class="font-body text-body-md text-light-on-surface-variant mb-gutter-lg">Performance preview.</p>
 
     <footer class="flex items-center justify-end gap-gutter-sm pt-gutter-md border-t border-light-outline-variant/30">
@@ -625,13 +624,55 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     </footer>
   </dialog>
 
+  <!-- Booking Modal -->
+  <dialog id="booking-modal" aria-labelledby="booking-modal-title" class="w-full max-w-lg rounded-xl bg-light-surface-container-lowest/95 backdrop-blur-2xl border border-light-outline-variant/50 p-gutter-xl shadow-2xl text-light-on-surface backdrop:bg-light-scrim/50 backdrop:backdrop-blur-sm">
+    <header class="flex items-start justify-between gap-gutter-md mb-gutter-lg">
+      <div class="flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-md text-light-on-secondary-container">Booking Inquiry</span>
+        <h2 id="booking-modal-title" class="font-headline text-headline-md text-light-on-surface">Invite Rei to Your Event</h2>
+      </div>
+      <button type="button" aria-label="Close booking form" onclick="document.getElementById('booking-modal').close()" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container text-light-on-surface">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+      </button>
+    </header>
+
+    <form onsubmit="submitBooking(event)" class="flex flex-col gap-gutter-md">
+      <div class="flex flex-col gap-gutter-xs">
+        <label for="event-name" class="font-label text-label-md text-light-on-surface">Event or Company</label>
+        <input id="event-name" type="text" required placeholder="e.g. Annual Gala Dinner" class="w-full rounded-DEFAULT bg-light-surface-container-low border border-light-outline-variant/50 px-gutter-md py-2.5 font-body text-body-md text-light-on-surface focus:outline-none focus:ring-2 focus:ring-light-secondary">
+      </div>
+      <div class="flex flex-col gap-gutter-xs">
+        <label for="event-vibe" class="font-label text-label-md text-light-on-surface">Preferred Setlist Vibe</label>
+        <select id="event-vibe" class="w-full rounded-DEFAULT bg-light-surface-container-low border border-light-outline-variant/60 px-gutter-md py-2.5 font-body text-body-md text-light-on-surface focus:outline-none focus:ring-2 focus:ring-light-secondary">
+          <option>Pop to Jazz &amp; Bossa Nova</option>
+          <option>Fingerstyle &amp; Intimate Acoustic</option>
+          <option>Old &amp; New Pop Sing-along</option>
+          <option>Full Spectrum (Including Reggae)</option>
+        </select>
+      </div>
+      <div id="booking-status" hidden class="rounded-DEFAULT bg-light-surface-container p-gutter-md font-body text-body-md text-light-on-surface">
+        Request received. Rei's management will follow up shortly.
+      </div>
+      <footer class="flex items-center justify-end gap-gutter-sm pt-gutter-md border-t border-light-outline-variant/30">
+        <button type="button" onclick="document.getElementById('booking-modal').close()" class="px-gutter-lg py-2.5 rounded-full bg-light-surface-container text-light-on-surface font-label text-label-lg">
+          <span>Close</span>
+        </button>
+        <button type="submit" class="px-gutter-lg py-2.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg">
+          <span>Send Request</span>
+        </button>
+      </footer>
+    </form>
+  </dialog>
+
   <!-- Mobile Navigation Drawer -->
   <dialog id="mobile-nav-drawer" aria-labelledby="mobile-nav-title" class="w-full max-w-xs rounded-xl bg-light-surface-container-lowest/95 backdrop-blur-2xl border border-light-outline-variant/50 p-gutter-lg shadow-2xl text-light-on-surface backdrop:bg-light-scrim/50">
     <header class="flex items-center justify-between mb-gutter-lg">
-      <h2 id="mobile-nav-title" class="font-title text-title-lg text-light-on-surface">Menu</h2>
-      <button type="button" aria-label="Close menu" onclick="document.getElementById('mobile-nav-drawer').close()" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container text-light-on-surface">
-        <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
-      </button>
+      <div class="flex flex-col gap-gutter-xs">
+        <h2 id="mobile-nav-title" class="font-title text-title-lg text-light-on-surface">Menu</h2>
+        <button type="button" aria-label="Close menu" onclick="document.getElementById('mobile-nav-drawer').close()" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container text-light-on-surface">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </div>
     </header>
     <nav class="flex flex-col gap-gutter-sm">
       <a href="#genres" onclick="document.getElementById('mobile-nav-drawer').close()" class="px-gutter-md py-2.5 rounded-DEFAULT text-light-on-surface font-label text-label-lg hover:bg-light-surface-container">Genres</a>
@@ -676,18 +717,23 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       player.innerHTML = '';
       if (d.driveId) {
-        const iframe = document.createElement('iframe');
-        iframe.src = 'https://drive.google.com/file/d/' + d.driveId + '/preview';
-        iframe.className = 'w-full h-full border-0';
-        iframe.allow = 'autoplay; fullscreen';
-        iframe.referrerPolicy = 'no-referrer';
-        player.appendChild(iframe);
+        const video = document.createElement('video');
+        video.src = 'assets/video/' + d.driveId + '.mp4';
+        video.poster = d.poster || '';
+        video.controls = true;
+        video.playsInline = true;
+        video.preload = 'metadata';
+        video.className = 'w-full h-full bg-black';
+        player.appendChild(video);
       }
 
       dialog.showModal();
     }
 
     function closeVideoModal() {
+      const player = document.getElementById('video-player');
+      const video = player.querySelector('video');
+      if (video) { video.pause(); video.removeAttribute('src'); video.load(); }
       document.getElementById('video-player-modal').close();
     }
 
@@ -695,8 +741,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const dialog = document.getElementById('video-player-modal');
       const player = document.getElementById('video-player');
 
-      // Clear the iframe when the modal closes to stop playback.
+      // Clear the video when the modal closes to stop playback.
       dialog.addEventListener('close', function () {
+        const video = player.querySelector('video');
+        if (video) { video.pause(); video.removeAttribute('src'); video.load(); }
         player.innerHTML = '';
       });
       dialog.addEventListener('click', function (e) {
