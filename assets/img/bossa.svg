@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" role="img" aria-label="Bossa placeholder">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1b1a10"/>
+      <stop offset="0.6" stop-color="#7a6b2a"/>
+      <stop offset="1" stop-color="#d9c37a"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="720" fill="url(#g)"/>
+  <g fill="none" stroke="#f6e7d6" stroke-opacity="0.75" stroke-width="5">
+    <path d="M640 180 C760 240 820 360 760 480 C700 600 580 600 520 480 C460 360 520 240 640 180 Z"/>
+    <circle cx="640" cy="360" r="44" fill="#f6e7d6" fill-opacity="0.8"/>
+  </g>
+  <text x="640" y="640" text-anchor="middle" font-family="Instrument Sans, Arial, sans-serif" font-size="34" font-weight="600" fill="#fdf3e7">Bossa Nova — Placeholder</text>
+</svg>
