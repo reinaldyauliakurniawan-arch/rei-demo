@@ -15,36 +15,9 @@ jobs:
       - uses: actions/checkout@v4
       - name: Patch
         run: |
-          python3 - <<'PY'
-          p = 'index.html'
-          s = open(p).read()
-          a1 = '''</a>
-          </div>
-
-          <!-- Filter Tabs -->'''
-          r1 = '''</a>
-            <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded-full bg-light-surface-container-low border border-light-outline-variant/40 font-label text-label-md text-light-on-surface">
-              <span class="material-symbols-outlined text-label-lg text-light-on-secondary-container" aria-hidden="true">headphones</span>
-              <span>Best with headphones</span>
-            </span>
-          </div>
-
-          <!-- Filter Tabs -->'''
-          assert s.count(a1) == 1, 'anchor1'
-          s = s.replace(a1, r1)
-          a2 = '<p id="video-modal-desc" class="font-body text-body-md text-light-on-surface-variant mb-gutter-lg">Performance preview.</p>'
-          r2 = '''<p class="flex items-center gap-gutter-xs font-label text-label-md text-light-on-secondary-container mb-gutter-xs">
-        <span class="material-symbols-outlined text-label-lg" aria-hidden="true">headphones</span>
-        <span>Best heard with headphones for full detail.</span>
-      </p>
-      ''' + a2
-          assert s.count(a2) == 1, 'anchor2'
-          s = s.replace(a2, r2)
-          open(p, 'w').write(s)
-          print('patched')
-          PY
+          echo 'aW1wb3J0IHJlCnA9J2luZGV4Lmh0bWwnCnM9b3BlbihwKS5yZWFkKCkKY2hpcD0nJycgICAgICAgICAgICA8c3BhbiBjbGFzcz0iaW5saW5lLWZsZXggaXRlbXMtY2VudGVyIGdhcC1ndXR0ZXIteHMgcHgtZ3V0dGVyLW1kIHB5LTEuNSByb3VuZGVkLWZ1bGwgYmctbGlnaHQtc3VyZmFjZS1jb250YWluZXItbG93IGJvcmRlciBib3JkZXItbGlnaHQtb3V0bGluZS12YXJpYW50LzQwIGZvbnQtbGFiZWwgdGV4dC1sYWJlbC1tZCB0ZXh0LWxpZ2h0LW9uLXN1cmZhY2UiPgogICAgICAgICAgICAgIDxzcGFuIGNsYXNzPSJtYXRlcmlhbC1zeW1ib2xzLW91dGxpbmVkIHRleHQtbGFiZWwtbGcgdGV4dC1saWdodC1vbi1zZWNvbmRhcnktY29udGFpbmVyIiBhcmlhLWhpZGRlbj0idHJ1ZSI+aGVhZHBob25lczwvc3Bhbj4KICAgICAgICAgICAgICA8c3Bhbj5CZXN0IHdpdGggaGVhZHBob25lczwvc3Bhbj4KICAgICAgICAgICAgPC9zcGFuPgonJycKbT1yZS5zZWFyY2gocic8L2E+XG4oICAgICAgICAgIDwvZGl2PlxuXG4gICAgICAgICAgPCEtLSBGaWx0ZXIgVGFicyAtLT4pJyxzKQphc3NlcnQgbSwnYW5jaG9yMScKcz1zWzptLnN0YXJ0KCldKyc8L2E+XG4nK2NoaXArbS5ncm91cCgxKStzW20uZW5kKCk6XQpub3RlPScnJzxwIGNsYXNzPSJmbGV4IGl0ZW1zLWNlbnRlciBnYXAtZ3V0dGVyLXhzIGZvbnQtbGFiZWwgdGV4dC1sYWJlbC1tZCB0ZXh0LWxpZ2h0LW9uLXNlY29uZGFyeS1jb250YWluZXIgbWItZ3V0dGVyLXhzIj4KICAgICAgICA8c3BhbiBjbGFzcz0ibWF0ZXJpYWwtc3ltYm9scy1vdXRsaW5lZCB0ZXh0LWxhYmVsLWxnIiBhcmlhLWhpZGRlbj0idHJ1ZSI+aGVhZHBob25lczwvc3Bhbj4KICAgICAgICA8c3Bhbj5CZXN0IGhlYXJkIHdpdGggaGVhZHBob25lcyBmb3IgZnVsbCBkZXRhaWwuPC9zcGFuPgogICAgICA8L3A+CiAgICAgICcnJwphMj0nPHAgaWQ9InZpZGVvLW1vZGFsLWRlc2MiJwphc3NlcnQgcy5jb3VudChhMik9PTEsJ2FuY2hvcjInCnM9cy5yZXBsYWNlKGEyLG5vdGUrYTIpCm9wZW4ocCwndycpLndyaXRlKHMpCnByaW50KCdwYXRjaGVkJykK' | base64 -d | python3
+          grep -q 'Best with headphones' index.html
       - name: Commit
-        if: always()
         run: |
           git config user.name "github-actions"
           git config user.email "github-actions@users.noreply.github.com"
