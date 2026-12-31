@@ -17,21 +17,26 @@ jobs:
       - uses: actions/checkout@v4
       - name: Encode videos
         run: |
-          set -euxo pipefail
           mkdir -p assets/video tmp
-          ids="17mswG0cElY91gppBMwsnjpC7ORIMU-DR 1HkoOMSaXS_AY7elssU3yI9-se5JLsMdj 1L7q3K-ao3eWUfhHU87Aysdc9m4X0GHD1 1QG17kCmezZHX61IbV56QqWODCtvLUqmo 1eJSbX6RAJ-I5usV-oaIMi30x3echZ4NF 1x7bAg24kEmkD7t0XXkIlwy06nk0cm9lq 184Gw7XPKYxlSa2pguYulSBekCouO0wSK 1SImcOJ0GM61fk_mXtju6rQ8X3wAvOtZg"
-          for id in $ids; do
-            echo "== $id"
-            curl -sSL -o tmp/src.mp4 "https://drive.usercontent.google.com/download?id=$id&export=download&confirm=t"
-            ls -l tmp/src.mp4
-            ffmpeg -y -loglevel error -i tmp/src.mp4 -vf "scale='min(1280,iw)':-2" -c:v libx264 -preset fast -crf 23 -pix_fmt yuv420p -c:a aac -b:a 192k -movflags +faststart "assets/video/$id.mp4"
-            rm -f tmp/src.mp4
-          done
-          ls -lh assets/video
+          {
+            set -x
+            command -v ffmpeg || echo NO_FFMPEG
+            ids="17mswG0cElY91gppBMwsnjpC7ORIMU-DR 1HkoOMSaXS_AY7elssU3yI9-se5JLsMdj 1L7q3K-ao3eWUfhHU87Aysdc9m4X0GHD1 1QG17kCmezZHX61IbV56QqWODCtvLUqmo 1eJSbX6RAJ-I5usV-oaIMi30x3echZ4NF 1x7bAg24kEmkD7t0XXkIlwy06nk0cm9lq 184Gw7XPKYxlSa2pguYulSBekCouO0wSK 1SImcOJ0GM61fk_mXtju6rQ8X3wAvOtZg"
+            for id in $ids; do
+              echo "== $id"
+              curl -sSL -o tmp/src.mp4 "https://drive.usercontent.google.com/download?id=$id&export=download&confirm=t" || continue
+              ls -l tmp/src.mp4
+              ffmpeg -y -loglevel error -i tmp/src.mp4 -vf "scale='min(1280,iw)':-2" -c:v libx264 -preset fast -crf 23 -pix_fmt yuv420p -c:a aac -b:a 192k -movflags +faststart "assets/video/$id.mp4" || continue
+              rm -f tmp/src.mp4
+            done
+            ls -lh assets/video
+          } > build.log 2>&1
+          tail -60 build.log
       - name: Commit
+        if: always()
         run: |
           git config user.name "github-actions"
           git config user.email "github-actions@users.noreply.github.com"
-          git add assets/video
+          git add -A assets/video build.log
           git commit -m "Add encoded homepage videos" || echo "nothing to commit"
           git push
