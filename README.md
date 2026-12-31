@@ -1,5 +1,1 @@
-# rei-demo
-
-Demo repo for Rei homepage.
-
-Live site: https://reinaldy-homepage-rombr8-preview.freebuff.site
+Hero photo placeholder: upload your photo as assets/img/hero.jpg and replace the hero img src.
