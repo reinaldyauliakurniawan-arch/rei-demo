@@ -1,0 +1,79 @@
++ command -v ffmpeg
++ echo NO_FFMPEG
+NO_FFMPEG
++ ids='17mswG0cElY91gppBMwsnjpC7ORIMU-DR 1HkoOMSaXS_AY7elssU3yI9-se5JLsMdj 1L7q3K-ao3eWUfhHU87Aysdc9m4X0GHD1 1QG17kCmezZHX61IbV56QqWODCtvLUqmo 1eJSbX6RAJ-I5usV-oaIMi30x3echZ4NF 1x7bAg24kEmkD7t0XXkIlwy06nk0cm9lq 184Gw7XPKYxlSa2pguYulSBekCouO0wSK 1SImcOJ0GM61fk_mXtju6rQ8X3wAvOtZg'
++ for id in $ids
++ echo '== 17mswG0cElY91gppBMwsnjpC7ORIMU-DR'
+== 17mswG0cElY91gppBMwsnjpC7ORIMU-DR
++ curl -sSL -o tmp/src.mp4 'https://drive.usercontent.google.com/download?id=17mswG0cElY91gppBMwsnjpC7ORIMU-DR&export=download&confirm=t'
++ ls -l tmp/src.mp4
+-rw-r--r-- 1 runner runner 143318364 Dec 31 11:25 tmp/src.mp4
++ ffmpeg -y -loglevel error -i tmp/src.mp4 -vf 'scale='\''min(1280,iw)'\'':-2' -c:v libx264 -preset fast -crf 23 -pix_fmt yuv420p -c:a aac -b:a 192k -movflags +faststart assets/video/17mswG0cElY91gppBMwsnjpC7ORIMU-DR.mp4
+/home/runner/work/_temp/39a04c9a-395b-4817-b3b7-3290321c4f34.sh: line 10: ffmpeg: command not found
++ continue
++ for id in $ids
++ echo '== 1HkoOMSaXS_AY7elssU3yI9-se5JLsMdj'
+== 1HkoOMSaXS_AY7elssU3yI9-se5JLsMdj
++ curl -sSL -o tmp/src.mp4 'https://drive.usercontent.google.com/download?id=1HkoOMSaXS_AY7elssU3yI9-se5JLsMdj&export=download&confirm=t'
++ ls -l tmp/src.mp4
+-rw-r--r-- 1 runner runner 142886698 Dec 31 11:25 tmp/src.mp4
++ ffmpeg -y -loglevel error -i tmp/src.mp4 -vf 'scale='\''min(1280,iw)'\'':-2' -c:v libx264 -preset fast -crf 23 -pix_fmt yuv420p -c:a aac -b:a 192k -movflags +faststart assets/video/1HkoOMSaXS_AY7elssU3yI9-se5JLsMdj.mp4
+/home/runner/work/_temp/39a04c9a-395b-4817-b3b7-3290321c4f34.sh: line 10: ffmpeg: command not found
++ continue
++ for id in $ids
++ echo '== 1L7q3K-ao3eWUfhHU87Aysdc9m4X0GHD1'
+== 1L7q3K-ao3eWUfhHU87Aysdc9m4X0GHD1
++ curl -sSL -o tmp/src.mp4 'https://drive.usercontent.google.com/download?id=1L7q3K-ao3eWUfhHU87Aysdc9m4X0GHD1&export=download&confirm=t'
++ ls -l tmp/src.mp4
+-rw-r--r-- 1 runner runner 142118822 Dec 31 11:25 tmp/src.mp4
++ ffmpeg -y -loglevel error -i tmp/src.mp4 -vf 'scale='\''min(1280,iw)'\'':-2' -c:v libx264 -preset fast -crf 23 -pix_fmt yuv420p -c:a aac -b:a 192k -movflags +faststart assets/video/1L7q3K-ao3eWUfhHU87Aysdc9m4X0GHD1.mp4
+/home/runner/work/_temp/39a04c9a-395b-4817-b3b7-3290321c4f34.sh: line 10: ffmpeg: command not found
++ continue
++ for id in $ids
++ echo '== 1QG17kCmezZHX61IbV56QqWODCtvLUqmo'
+== 1QG17kCmezZHX61IbV56QqWODCtvLUqmo
++ curl -sSL -o tmp/src.mp4 'https://drive.usercontent.google.com/download?id=1QG17kCmezZHX61IbV56QqWODCtvLUqmo&export=download&confirm=t'
++ ls -l tmp/src.mp4
+-rw-r--r-- 1 runner runner 124217712 Dec 31 11:25 tmp/src.mp4
++ ffmpeg -y -loglevel error -i tmp/src.mp4 -vf 'scale='\''min(1280,iw)'\'':-2' -c:v libx264 -preset fast -crf 23 -pix_fmt yuv420p -c:a aac -b:a 192k -movflags +faststart assets/video/1QG17kCmezZHX61IbV56QqWODCtvLUqmo.mp4
+/home/runner/work/_temp/39a04c9a-395b-4817-b3b7-3290321c4f34.sh: line 10: ffmpeg: command not found
++ continue
++ for id in $ids
++ echo '== 1eJSbX6RAJ-I5usV-oaIMi30x3echZ4NF'
+== 1eJSbX6RAJ-I5usV-oaIMi30x3echZ4NF
++ curl -sSL -o tmp/src.mp4 'https://drive.usercontent.google.com/download?id=1eJSbX6RAJ-I5usV-oaIMi30x3echZ4NF&export=download&confirm=t'
++ ls -l tmp/src.mp4
+-rw-r--r-- 1 runner runner 113776487 Dec 31 11:25 tmp/src.mp4
++ ffmpeg -y -loglevel error -i tmp/src.mp4 -vf 'scale='\''min(1280,iw)'\'':-2' -c:v libx264 -preset fast -crf 23 -pix_fmt yuv420p -c:a aac -b:a 192k -movflags +faststart assets/video/1eJSbX6RAJ-I5usV-oaIMi30x3echZ4NF.mp4
+/home/runner/work/_temp/39a04c9a-395b-4817-b3b7-3290321c4f34.sh: line 10: ffmpeg: command not found
++ continue
++ for id in $ids
++ echo '== 1x7bAg24kEmkD7t0XXkIlwy06nk0cm9lq'
+== 1x7bAg24kEmkD7t0XXkIlwy06nk0cm9lq
++ curl -sSL -o tmp/src.mp4 'https://drive.usercontent.google.com/download?id=1x7bAg24kEmkD7t0XXkIlwy06nk0cm9lq&export=download&confirm=t'
++ ls -l tmp/src.mp4
+-rw-r--r-- 1 runner runner 159609570 Dec 31 11:26 tmp/src.mp4
++ ffmpeg -y -loglevel error -i tmp/src.mp4 -vf 'scale='\''min(1280,iw)'\'':-2' -c:v libx264 -preset fast -crf 23 -pix_fmt yuv420p -c:a aac -b:a 192k -movflags +faststart assets/video/1x7bAg24kEmkD7t0XXkIlwy06nk0cm9lq.mp4
+/home/runner/work/_temp/39a04c9a-395b-4817-b3b7-3290321c4f34.sh: line 10: ffmpeg: command not found
++ continue
++ for id in $ids
++ echo '== 184Gw7XPKYxlSa2pguYulSBekCouO0wSK'
+== 184Gw7XPKYxlSa2pguYulSBekCouO0wSK
++ curl -sSL -o tmp/src.mp4 'https://drive.usercontent.google.com/download?id=184Gw7XPKYxlSa2pguYulSBekCouO0wSK&export=download&confirm=t'
++ ls -l tmp/src.mp4
+-rw-r--r-- 1 runner runner 123349050 Dec 31 11:26 tmp/src.mp4
++ ffmpeg -y -loglevel error -i tmp/src.mp4 -vf 'scale='\''min(1280,iw)'\'':-2' -c:v libx264 -preset fast -crf 23 -pix_fmt yuv420p -c:a aac -b:a 192k -movflags +faststart assets/video/184Gw7XPKYxlSa2pguYulSBekCouO0wSK.mp4
+/home/runner/work/_temp/39a04c9a-395b-4817-b3b7-3290321c4f34.sh: line 10: ffmpeg: command not found
++ continue
++ for id in $ids
++ echo '== 1SImcOJ0GM61fk_mXtju6rQ8X3wAvOtZg'
+== 1SImcOJ0GM61fk_mXtju6rQ8X3wAvOtZg
++ curl -sSL -o tmp/src.mp4 'https://drive.usercontent.google.com/download?id=1SImcOJ0GM61fk_mXtju6rQ8X3wAvOtZg&export=download&confirm=t'
++ ls -l tmp/src.mp4
+-rw-r--r-- 1 runner runner 126280521 Dec 31 11:26 tmp/src.mp4
++ ffmpeg -y -loglevel error -i tmp/src.mp4 -vf 'scale='\''min(1280,iw)'\'':-2' -c:v libx264 -preset fast -crf 23 -pix_fmt yuv420p -c:a aac -b:a 192k -movflags +faststart assets/video/1SImcOJ0GM61fk_mXtju6rQ8X3wAvOtZg.mp4
+/home/runner/work/_temp/39a04c9a-395b-4817-b3b7-3290321c4f34.sh: line 10: ffmpeg: command not found
++ continue
++ ls -lh assets/video
+total 4.0K
+-rw-r--r-- 1 runner runner 50 Dec 31 11:25 1SImcOJ0GM61fk_mXtju6rQ8X3wAvOtZg.mp4
