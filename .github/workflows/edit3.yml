@@ -1,0 +1,54 @@
+name: Add headphones hints
+
+on:
+  push:
+    paths:
+      - '.github/workflows/edit3.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  edit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Patch
+        run: |
+          python3 - <<'PY'
+          p = 'index.html'
+          s = open(p).read()
+          a1 = '''</a>
+          </div>
+
+          <!-- Filter Tabs -->'''
+          r1 = '''</a>
+            <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded-full bg-light-surface-container-low border border-light-outline-variant/40 font-label text-label-md text-light-on-surface">
+              <span class="material-symbols-outlined text-label-lg text-light-on-secondary-container" aria-hidden="true">headphones</span>
+              <span>Best with headphones</span>
+            </span>
+          </div>
+
+          <!-- Filter Tabs -->'''
+          assert s.count(a1) == 1, 'anchor1'
+          s = s.replace(a1, r1)
+          a2 = '<p id="video-modal-desc" class="font-body text-body-md text-light-on-surface-variant mb-gutter-lg">Performance preview.</p>'
+          r2 = '''<p class="flex items-center gap-gutter-xs font-label text-label-md text-light-on-secondary-container mb-gutter-xs">
+        <span class="material-symbols-outlined text-label-lg" aria-hidden="true">headphones</span>
+        <span>Best heard with headphones for full detail.</span>
+      </p>
+      ''' + a2
+          assert s.count(a2) == 1, 'anchor2'
+          s = s.replace(a2, r2)
+          open(p, 'w').write(s)
+          print('patched')
+          PY
+      - name: Commit
+        if: always()
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add index.html
+          git rm -q .github/workflows/edit3.yml
+          git commit -m "Add headphones advice to genre demos and video modal"
+          git push
