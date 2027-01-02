@@ -1,0 +1,31 @@
+name: Update musician CV
+
+on:
+  push:
+    paths:
+      - '.github/workflows/cv.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-cv:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and install musician CV
+        run: |
+          curl -fsSL -o cv/Reinaldy_Aulia_Kurniawan_Musician_CV_2027.pdf "https://pomf2.lain.la/f/px23j38y.pdf"
+          head -c 4 cv/Reinaldy_Aulia_Kurniawan_Musician_CV_2027.pdf
+          echo
+          ls -lh cv/Reinaldy_Aulia_Kurniawan_Musician_CV_2027.pdf
+          sed -i 's/Reinaldy_Aulia_Kurniawan_Musician_CV_2027.pdf?v=4/Reinaldy_Aulia_Kurniawan_Musician_CV_2027.pdf?v=5/g' index.html
+      - name: Commit
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add cv/Reinaldy_Aulia_Kurniawan_Musician_CV_2027.pdf index.html
+          git commit -m "Update CV with photo attachment before BST certificate" || echo "nothing to commit"
+          git push
